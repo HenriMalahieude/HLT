@@ -89,7 +89,7 @@ LexicVocabulary * LexicVocabularyFromString(char *stream) {
 
     struct lxc_vocabulary dictionary = {.definitions = NULL, .def_count = 0};
 
-    char substr[100]; size_t nconsumed_ind = 0;
+    char substr[100]; usize nconsumed_ind = 0;
     char *nme = NULL;
     i32 slen = strlen(stream);
     for (i32 i = 0; i < slen; i++) {

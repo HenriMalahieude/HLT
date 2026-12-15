@@ -16,16 +16,16 @@ enum regex_type {
 
 
 #define BTSTCKMAX 10
-size_t btstck[BTSTCKMAX];
+usize btstck[BTSTCKMAX];
 i32 sp = -1;
 
-void psh_bt(size_t st) {
+void psh_bt(usize st) {
     if (sp >= BTSTCKMAX-1) HLT_AERR("Stack Overflow attempted, maximum group nesting is %d right now!", BTSTCKMAX);
 
     btstck[++sp] = st;
 }
 
-size_t pop_bt() {
+usize pop_bt() {
     if (sp < 0) HLT_AERR("Stack Underflow attempted, nothing in stack?");
 
     return btstck[sp--];
@@ -49,7 +49,7 @@ bool is_qualifier(char q) {
 }
 
 //places regex index on matching right parenthesis of this cgroup
-void forward_cgroup(char *reg, size_t *ri) {
+void forward_cgroup(char *reg, usize *ri) {
     i32 paren_lvl = 0;
     while (*ri < strlen(reg)) {
         char prv = (*ri > 0) ? reg[*ri-1] : '\0';
@@ -69,7 +69,7 @@ void forward_cgroup(char *reg, size_t *ri) {
 }
 
 //expects ri to be at ) of cgroup we are attempting to restart
-void restart_cgroup(char *reg, size_t *ri) {
+void restart_cgroup(char *reg, usize *ri) {
     *ri -= 1; //move before )
     i32 paren_lvl = 0;
     while (*ri > 0) { //travelling backwards
@@ -93,13 +93,13 @@ void restart_cgroup(char *reg, size_t *ri) {
 
 //If failed escaped, DO NOT move past \ pls, let this function handle it
 //returns whether or not it recovered properly
-bool recover_failed_qualifier(char *reg, size_t *ri, bool *plus_match) {
+bool recover_failed_qualifier(char *reg, usize *ri, bool *plus_match) {
     if (*ri >= strlen(reg)) HLT_AERR("Regex Index already at end of str?");
 
     char cur = reg[*ri];
     if (is_qualifier(cur)) HLT_AERR("Incorrect use of this function on qualifier?");
 
-    size_t q_ind = (cur == '\\') ? *ri+2 : *ri+1;
+    usize q_ind = (cur == '\\') ? *ri+2 : *ri+1;
     char qualifier = reg[q_ind];
     if (qualifier == '+' && !(*plus_match)) return false;
 
@@ -110,7 +110,7 @@ bool recover_failed_qualifier(char *reg, size_t *ri, bool *plus_match) {
     return true;
 }
 
-bool recover_fail(char *reg, size_t *ri, size_t *ii, i32 grp_lvl, bool *plus_quali, bool *lst_grp_fail) {
+bool recover_fail(char *reg, usize *ri, usize *ii, i32 grp_lvl, bool *plus_quali, bool *lst_grp_fail) {
     HLT_AWRN(HLT_DEBUG, "Recovering a failure!");
 
     char nxt = reg[*ri+1];
@@ -126,7 +126,7 @@ bool recover_fail(char *reg, size_t *ri, size_t *ii, i32 grp_lvl, bool *plus_qua
     }
 
 
-    char cc = '\0'; size_t ind = *ri;
+    char cc = '\0'; usize ind = *ri;
     while (ind < strlen(reg)) {
         char pv = (ind > 0) ? reg[ind-1] : '\0';
         cc = reg[ind];
@@ -157,14 +157,14 @@ bool recover_fail(char *reg, size_t *ri, size_t *ii, i32 grp_lvl, bool *plus_qua
 
 bool RegexMatch(char *reg, char *input) {
     HLT_WRN(HLT_VERBSE, "Comparing '%s' with regex: '%s'", input, reg);
-    size_t rlen = strlen(reg);
-    size_t ilen = strlen(input);
+    usize rlen = strlen(reg);
+    usize ilen = strlen(input);
 
     bool plus_quali = false;
     bool lst_grp_fail = false;
     i32 grp_lvl = 0; //capture group recursion lvl
-    size_t ii = 0; //Input Index
-    size_t ri = 0; //Regex Index
+    usize ii = 0; //Input Index
+    usize ri = 0; //Regex Index
 
     enum regex_type mode = RT_UNDEFINED;
     while (ii <= ilen && ri < rlen) { //NOTE: <= for if we need to catch ?'s at the end

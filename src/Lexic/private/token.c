@@ -20,7 +20,7 @@ i32 match_within_vocabulary(struct lxc_vocabulary *vocab, char *input) {
     return match_index;
 }
 
-void add_token_to_tstream(struct lxc_token **tstrm, size_t *tlen, struct lxc_definition tdef, char *match) {
+void add_token_to_tstream(struct lxc_token **tstrm, usize *tlen, struct lxc_definition tdef, char *match) {
     HLT_WRN(HLT_DEBUG, "Adding '%s' to tstream!\n", tdef.name);
     *tlen += 1;
     *tstrm = realloc(*tstrm, *tlen * sizeof(struct lxc_token));
@@ -81,16 +81,16 @@ LexicToken * LexicTokensFromString(char *stream, LexicVocabulary *vocab) {
     regex_colu_no = 1;
 
     struct lxc_token *tstrm = malloc(sizeof(struct lxc_token)); tstrm->definition_name = NULL;
-    size_t tlen = 1; //includes "null" termination
+    usize tlen = 1; //includes "null" termination
 
-    size_t stlen = strlen(stream);
+    usize stlen = strlen(stream);
     char substring[100];
-    size_t nconsumed_ind = 0; //inclusive not consumed idx
+    usize nconsumed_ind = 0; //inclusive not consumed idx
 
     i32 lst_match = -1; //negative signifies no match
     i32 lst_start = -1; //used to warn of dropped characters
 
-    for (size_t i = 0; i < stlen; i++) {
+    for (usize i = 0; i < stlen; i++) {
         i32 sublen = i - nconsumed_ind + 1; //this means i is inclusive
         if (sublen <= 0) continue; //don't support 0-string matches
         if (sublen > 99) HLT_ERRLC(regex_line_no, regex_colu_no, "Regex doesn't support tokens longer than 99");
@@ -166,7 +166,7 @@ void LexicTokensFree(LexicToken *tstrm) {
     if (tstrm == NULL) return;
 
     struct lxc_token current = tstrm[0];
-    size_t cur_ind = 0;
+    usize cur_ind = 0;
     while(current.definition_name != NULL) {
         free(current.definition_name);
         free(current.matching_input);

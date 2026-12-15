@@ -41,7 +41,7 @@ char ** LexicTokenNamesFromString(char *stream, LexicVocabulary *vocab) {
     char **namestrm = NULL;
     i32 name_strm_cnt = 0;
 
-    for (size_t t_ind = 0; tstrm[t_ind].definition_name != NULL; t_ind++) {
+    for (usize t_ind = 0; tstrm[t_ind].definition_name != NULL; t_ind++) {
         char *name = tstrm[t_ind].definition_name;
 
         name_strm_cnt += 1;

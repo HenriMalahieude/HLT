@@ -6,7 +6,7 @@
 bool RegexValidate(char *reg) {
     i32 paren_count = 0;
     i32 bracket_count = 0;
-    for (size_t i = 0; i < strlen(reg); i++) {
+    for (usize i = 0; i < strlen(reg); i++) {
         char prv = (i > 0) ? reg[i-1] : '\0';
         char cur = reg[i];
         char nxt = reg[i+1];

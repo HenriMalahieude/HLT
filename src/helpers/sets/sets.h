@@ -1,23 +1,24 @@
 #include <stdbool.h>
 #include <stdarg.h>
+#include "../modern_types.h"
 
 #ifndef __HEPH_SETS__
 #define __HEPH_SETS__
 
 /*
- * NOTE: 
- * Debated creating a typedef for char** as set_t, 
+ * NOTE:
+ * Debated creating a typedef for char** as set_t,
  *  but that obscures the underlying type, maybe if it was a void *.
  *  But void * is way too complicated for what I need
- * 
+ *
  */
 
 // Sets of strings (unique, case-sensitive)
 // Sets must be NULL-Terminated
 
-// Creates a new set of strings, 
+// Creates a new set of strings,
 // where count is the total elements within set (NULL termination not include)
-char ** SetCreate(int count, ...);
+char ** SetCreate(i32 count, ...);
 
 // Set contains item
 bool SetContains(char **set, char *item);
@@ -44,7 +45,7 @@ bool SetRemove(char ***set, char *item);
 char ** SetUnion(char **set1, char **set2);
 
 // Amount of elements in set (null not included)
-int SetCount(char **set);
+i32 SetCount(char **set);
 
 // Output the elements in the set
 void SetPrint(char **set);
