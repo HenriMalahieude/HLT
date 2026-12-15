@@ -14,34 +14,34 @@ bool GroupTest();
 bool OrTest();
 
 int main(void) {
-	printf("[!] Testing all Regexes\n");
-	
-	printf("[.] Direct Regex");
-	if (!DirectTest()) return 1;
-	test_count = 1;
+    printf("[!] Testing all Regexes\n");
 
-	printf(" passed. \n[.] Escaped Regexes");
-	if (!EscapedTest()) return 1;
-	test_count = 1;
+    printf("[.] Direct Regex");
+    if (!DirectTest()) return 1;
+    test_count = 1;
 
-	printf(" passed. \n[.] Bracket Regexes");
-	if (!BracketTest()) return 1;
-	test_count = 1;
+    printf(" passed. \n[.] Escaped Regexes");
+    if (!EscapedTest()) return 1;
+    test_count = 1;
 
-	printf(" passed. \n[.] Qualifier Regexes");
-	if (!QualifierTest()) return 1;
-	test_count = 1;
+    printf(" passed. \n[.] Bracket Regexes");
+    if (!BracketTest()) return 1;
+    test_count = 1;
 
-	printf(" passed. \n[.] Group Regexes");
-	if (!GroupTest()) return 1;
-	test_count = 1;
+    printf(" passed. \n[.] Qualifier Regexes");
+    if (!QualifierTest()) return 1;
+    test_count = 1;
 
-	printf(" passed. \n[.] Or Regexes");
-	if (!OrTest()) return 1;
-	test_count = 1;
+    printf(" passed. \n[.] Group Regexes");
+    if (!GroupTest()) return 1;
+    test_count = 1;
 
-	printf(" passed. \n[!] Finished testing all Regexes\n");
+    printf(" passed. \n[.] Or Regexes");
+    if (!OrTest()) return 1;
+    test_count = 1;
 
-	return 0;
+    printf(" passed. \n[!] Finished testing all Regexes\n");
+
+    return 0;
 }
 

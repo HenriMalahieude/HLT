@@ -2,34 +2,34 @@
 #include "regex_helper.h"
 
 bool EscapedTest() {
-	int total = 0;
+    int total = 0;
 #ifdef VERBOSE
-	printf("[!] Regex Escaped Test Start\n");
+    printf("[!] Regex Escaped Test Start\n");
 #endif
 
-	char nl[3] = "\\n";
-	char ws[3] = "\\s";
-	char nws[3] = "\\S";
+    char nl[3] = "\\n";
+    char ws[3] = "\\s";
+    char nws[3] = "\\S";
 
-	total += TEST_REGEX(nl, "\n", true);
-	total += TEST_REGEX(nl, "a", false);
+    total += TEST_REGEX(nl, "\n", true);
+    total += TEST_REGEX(nl, "a", false);
 
-	total += TEST_REGEX(ws, " ", true);
-	total += TEST_REGEX(ws, "\t", true);
-	total += TEST_REGEX(ws, "a", false);
-	total += TEST_REGEX(ws, "A", false);
-	total += TEST_REGEX(ws, "9", false);
+    total += TEST_REGEX(ws, " ", true);
+    total += TEST_REGEX(ws, "\t", true);
+    total += TEST_REGEX(ws, "a", false);
+    total += TEST_REGEX(ws, "A", false);
+    total += TEST_REGEX(ws, "9", false);
 
-	total += TEST_REGEX(nws, "a", true);
-	total += TEST_REGEX(nws, "A", true);
-	total += TEST_REGEX(nws, "0", true);
-	total += TEST_REGEX(nws, "\t", false);
-	total += TEST_REGEX(nws, " ", false);
+    total += TEST_REGEX(nws, "a", true);
+    total += TEST_REGEX(nws, "A", true);
+    total += TEST_REGEX(nws, "0", true);
+    total += TEST_REGEX(nws, "\t", false);
+    total += TEST_REGEX(nws, " ", false);
 
 #ifdef VERBOSE
-	printf("[!] Regex Escaped Test Finished\n");
+    printf("[!] Regex Escaped Test Finished\n");
 #endif
-	return total == (test_count-1);
+    return total == (test_count-1);
 }
 
 #ifndef ALL_TESTS
@@ -39,7 +39,7 @@ bool EscapedTest() {
 int test_count = 1;
 
 int main(void) {
-	EscapedTest();
-	return 0;
+    EscapedTest();
+    return 0;
 }
 #endif

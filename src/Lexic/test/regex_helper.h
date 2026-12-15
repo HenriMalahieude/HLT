@@ -7,24 +7,24 @@
 #include "../private/lexic_internal.h"
 
 #ifndef TEST_NAME
-	#define TEST_NAME "UNDEFINED"
+#define TEST_NAME "UNDEFINED"
 #endif
 
 extern int test_count;
 
 static bool TEST_REGEX(char *rgx, char *str, bool resolve_to){
-	bool val = (RegexMatch(rgx, str) == resolve_to);
-	
+    bool val = (RegexMatch(rgx, str) == resolve_to);
+
 #ifndef VERBOSE
-	if (!val) printf("[X] %s Test %d (%s) Fail w/ %s\n", TEST_NAME, test_count, rgx, str);
-	test_count++;
+    if (!val) printf("[X] %s Test %d (%s) Fail w/ %s\n", TEST_NAME, test_count, rgx, str);
+    test_count++;
 #else
-	printf("[?] Regex %s Test %d Result: ", TEST_NAME, test_count++);
-	if (!val) printf("[X] w/ '%s' -> '%s'\n", rgx, str);
-	if (val) printf("[+]\n");
+    printf("[?] Regex %s Test %d Result: ", TEST_NAME, test_count++);
+    if (!val) printf("[X] w/ '%s' -> '%s'\n", rgx, str);
+    if (val) printf("[+]\n");
 #endif
-	
-	return val;
+
+    return val;
 }
 
 #endif

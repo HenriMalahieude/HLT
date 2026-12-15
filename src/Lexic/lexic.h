@@ -1,5 +1,6 @@
 #ifndef __HEPHAESTUS_LEXICAL_ANALYZER__
 #define __HEPHAESTUS_LEXICAL_ANALYZER__
+
 #include <stdbool.h>
 
 //Container of definition regex's
@@ -7,10 +8,10 @@
 typedef struct lxc_vocabulary LexicVocabulary;
 
 typedef struct lxc_token {
-	char *definition_name;
-	char *matching_input;
-	int line;
-	int col;
+    char *definition_name;
+    char *matching_input;
+    int line; //assuming it's 32-bits
+    int col;
 } LexicToken;
 
 /*----------------------------Vocabulary----------------------------*/
